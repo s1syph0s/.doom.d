@@ -126,6 +126,10 @@
 (defun +private/read-file-to-string (file)
   (format "%s" (doom-file-read file :by 'read)))
 
+;; Better Jumper
+(with-eval-after-load 'better-jumper
+  (advice-add #'push-button :around #'doom-set-jump-a))
+
 ;; IRC
 (with-eval-after-load 'circe
   (set-irc-server! "irc.libera.chat"
